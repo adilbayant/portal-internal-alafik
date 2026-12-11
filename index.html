@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portal Terpadu Santri — Pondok Pesantren Tahfidz Alif Alfi Karomah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       PALET WARNA ROYAL ELECTRIC BLUE (#0057FF) + PURE WHITE (#FFFFFF)
+       ===================================================================== */
+    :root {
+      --bg-page: #f4f7fc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2fb;
+      --bg-tint: #e8f0fe;
+
+      --border: #dce5f4;
+      --border-strong: #bfd0ec;
+
+      --text-main: #0b192c;
+      --text-muted: #4b5e7a;
+      --text-light: #7c8fa8;
+
+      --primary: #0057ff;
+      --primary-dark: #0041c4;
+      --primary-deeper: #002b85;
+      --primary-soft: #e8f0fe;
+      --primary-glow: rgba(0, 87, 255, 0.16);
+
+      --cyan: #0284c7;
+      --cyan-light: #e0f2fe;
+
+      --indigo: #4338ca;
+      --indigo-light: #e0e7ff;
+
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+
+      --crimson: #dc2626;
+      --crimson-light: #fee2e2;
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --shadow-sm: 0 2px 10px rgba(11, 25, 44, 0.04);
+      --shadow-md: 0 10px 28px rgba(0, 87, 255, 0.08);
+      --shadow-lg: 0 20px 46px rgba(11, 25, 44, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-hero-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.05;
+      filter: grayscale(30%);
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ================= TOP NAVBAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border-strong);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .dot.warn { background: #f59e0b; }
+    .dot.err { background: #ef4444; }
+
+    /* ================= BUTTONS & INPUTS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 87, 255, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-cyan {
+      background: var(--cyan);
+      color: #ffffff;
+    }
+    .btn-cyan:hover:not(:disabled) { background: #0369a1; }
+    .btn-indigo {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+    .btn-indigo:hover:not(:disabled) { background: #3730a3; }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+    .btn-crimson:hover:not(:disabled) { background: #b91c1c; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+    .btn-lg { padding: 14px 24px; font-size: 1rem; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field-group { margin-bottom: 14px; }
+
+    /* ================= CONTAINER & HERO BANNER ================= */
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #002b85 0%, #0057ff 58%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 34px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-banner h1 {
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero-banner p {
+      font-size: 0.95rem;
+      color: #dbeafe;
+      max-width: 620px;
+      line-height: 1.55;
+    }
+    .hero-clock-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      text-align: right;
+      min-width: 220px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-clock-time {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .hero-clock-date {
+      font-size: 0.82rem;
+      color: #eff6ff;
+      margin-top: 2px;
+    }
+
+    /* ================= 4 PORTAL CARDS ================= */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .portal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .portal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    .portal-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    .portal-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* ================= TERMINAL PRESENSI ================= */
+    .kiosk-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .kiosk-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .kiosk-body {
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .kiosk-body { grid-template-columns: 1fr; padding: 24px 18px; }
+    }
+    .scan-zone {
+      background: linear-gradient(180deg, #ffffff 0%, #edf2fb 100%);
+      border: 2px dashed #60a5fa;
+      border-radius: var(--radius-xl);
+      padding: 40px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .scan-zone:hover, .scan-zone.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .scan-pulse {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 0 0 12px rgba(0, 87, 255, 0.14);
+    }
+    .scan-result-card {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= CARD & GRID DASHBOARD ================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--text-main);
+    }
+
+    /* ================= TABLE ================= */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8faff; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-cyan { background: var(--cyan-light); color: var(--cyan); }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+    .badge-amber { background: var(--amber-light); color: var(--amber); }
+    .badge-crimson { background: var(--crimson-light); color: var(--crimson); }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    /* ================= TABS ================= */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(11, 25, 44, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 440px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 1.12rem; font-weight: 800; }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: #0b192c;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: 360px;
+    }
+    .toast.ok { background: var(--primary-dark); }
+    .toast.err { background: var(--crimson); }
+  </style>
+</head>
+<body>
+
+<div id="bgLayer" class="bg-hero-layer"></div>
+
+<!-- ================= TOP NAVBAR ================= -->
+<header class="topbar">
+  <div class="brand">
+    <img id="navLogo" src="https://lh3.googleusercontent.com/d/1dO3NYTuf4-q9xBC7FpvHq5_fdMtHRnbn" alt="Logo Pesantren" />
+    <div>
+      <div id="navInstansi" class="brand-title">Pondok Pesantren Tahfidz Alif Alfi Karomah</div>
+      <div id="navAlamat" class="brand-sub">Portal Internal Presensi NFC, Perizinan &amp; M-Banking Santri</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="sync-pill" id="syncBadge">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncText">Menghubungkan...</span>
+    </div>
+    <button class="btn btn-outline btn-sm hidden" id="btnHome" onclick="goHomeAndLogout()">← Beranda / Keluar</button>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- =================================================================== -->
+  <!-- VIEW 0: BERANDA UTAMA (4 PINTU AKSES)                               -->
+  <!-- =================================================================== -->
+  <section id="viewHome">
+    <div class="hero-banner">
+      <div>
+        <div style="display:inline-block; background:rgba(255,255,255,0.18); padding:4px 12px; border-radius:999px; font-size:0.75rem; font-weight:700; margin-bottom:10px;">
+          🔒 PORTAL INTERNAL TERENKRIPSI • portal.pptahfidzalafik.my.id
+        </div>
+        <h1 id="heroTitle">Portal Digital Santri &amp; Pesantren</h1>
+        <p id="heroSub">Layanan terpadu presensi kartu NFC, permohonan izin pulang/sakit, monitoring kehadiran oleh Ustadz, serta dompet digital kantin santri.</p>
+      </div>
+      <div class="hero-clock-box">
+        <div class="hero-clock-time mono" id="liveClock">00:00:00</div>
+        <div class="hero-clock-date" id="liveDate">Memuat tanggal...</div>
+        <div style="margin-top:8px; font-size:0.78rem; font-weight:700; color:#bae6fd;" id="activeSesiBanner">Sesi: -</div>
+      </div>
+    </div>
+
+    <div class="portal-grid">
+      <!-- 1. Terminal Presensi -->
+      <div class="portal-card">
+        <div>
+          <div class="portal-icon" style="background:var(--primary-soft); color:var(--primary);">📡</div>
+          <h3>Terminal Presensi Santri</h3>
+          <p>Halaman khusus tap kartu NFC/RFID santri per sesi kegiatan dengan antrean lokal offline dan sinkronisasi otomatis.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openRoleGate('HALAMAN_PRESENSI', 'Buka Terminal Presensi')">Buka Terminal Presensi →</button>
+      </div>
+
+      <!-- 2. Portal Wali Santri -->
+      <div class="portal-card">
+        <div>
+          <div class="portal-icon" style="background:var(--cyan-light); color:var(--cyan);">👨‍👩‍👦</div>
+          <h3>Portal Wali Santri</h3>
+          <p>Cek saldo uang saku &amp; mutasi jajan anak, atur batas belanja harian, ajukan Izin Pulang (IP/PS), dan konfirmasi kembali ke pondok.</p>
+        </div>
+        <button class="btn btn-cyan" onclick="openWaliLoginModal()">Login Wali Santri →</button>
+      </div>
+
+      <!-- 3. Portal Ustadz / Pengasuh -->
+      <div class="portal-card">
+        <div>
+          <div class="portal-icon" style="background:var(--indigo-light); color:var(--indigo);">📋</div>
+          <h3>Portal Ustadz &amp; Pengasuh</h3>
+          <p>Pantau matriks kehadiran santri harian per kamar, tandai Telat/Sakit/Tanpa Izin, dan ACC permohonan kepulangan santri.</p>
+        </div>
+        <button class="btn btn-indigo" onclick="openRoleGate('USTADZ', 'Login Portal Ustadz')">Login Ustadz →</button>
+      </div>
+
+      <!-- 4. Kasir Kantin & Bendahara -->
+      <div class="portal-card">
+        <div>
+          <div class="portal-icon" style="background:var(--crimson-light); color:var(--crimson);">💳</div>
+          <h3>Kasir Kantin &amp; Bendahara</h3>
+          <p>Transaksi belanja kantin menggunakan kartu NFC + PIN 4 digit santri, serta manajemen top-up saldo dan rekonsiliasi kas bendahara.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-crimson" style="flex:1;" onclick="openRoleGate('HALAMAN_KASIR', 'Buka Terminal Kasir')">Kasir Kantin</button>
+          <button class="btn btn-outline" style="flex:1;" onclick="openRoleGate('BENDAHARA', 'Login Bendahara')">Bendahara</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 1: TERMINAL PRESENSI SANTRI                                    -->
+  <!-- =================================================================== -->
+  <section id="viewPresensi" class="hidden">
+    <div class="kiosk-shell">
+      <div class="kiosk-header">
+        <div>
+          <span class="badge badge-blue">MODE TERMINAL PRESENSI</span>
+          <h2 style="font-size:1.25rem; font-weight:800; margin-top:4px;" id="kioskSesiJudul">Sesi Aktif: Menunggu Jadwal</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);" id="kioskSesiWaktu">Tempelkan kartu NFC santri pada reader untuk mencatat kehadiran.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="manualSesiSelect" class="select" style="width:auto; min-width:190px;" onchange="onManualSesiChange()"></select>
+          <button class="btn btn-primary btn-sm" onclick="syncOfflineQueue(true)">🔄 Sinkronkan (<span id="queueCountBtn">0</span>)</button>
+          <button class="btn btn-outline btn-sm" onclick="clearLocalQueueConfirm()">🗑️ Bersihkan Antrean</button>
+        </div>
+      </div>
+
+      <div class="kiosk-body">
+        <div class="scan-zone" id="scanZone" onclick="focusNfcInput()">
+          <div class="scan-pulse">📲</div>
+          <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:6px;">Tempelkan Kartu NFC Santri</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">Reader USB/NFC otomatis terbaca, atau ketik UID / ID Santri di bawah lalu tekan Enter.</p>
+          <div style="max-width:340px; margin:0 auto;">
+            <input type="text" id="nfcScanInput" class="input mono" placeholder="Scan UID Kartu / ID Santri..." autocomplete="off" style="text-align:center; font-size:1.05rem; font-weight:700;" />
+          </div>
+
+          <div id="scanResultBox" class="scan-result-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:0.76rem; font-weight:700; color:var(--primary);" id="resStatusTag">BERHASIL TERCATAT</div>
+                <div style="font-size:1.15rem; font-weight:800;" id="resNama">-</div>
+                <div style="font-size:0.84rem; color:var(--text-muted);" id="resDetail">-</div>
+              </div>
+              <div class="mono" style="font-size:1.25rem; font-weight:800; color:var(--primary);" id="resJam">--:--</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-title">
+              <span>Ringkasan Tap Sesi Ini</span>
+              <span class="badge badge-blue" id="sessionTapTotal">0 Santri</span>
+            </div>
+            <div id="recentTapsList" style="max-height:290px; overflow-y:auto; font-size:0.85rem; color:var(--text-muted);">
+              Belum ada aktivitas tap pada sesi ini.
+            </div>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
+            * Data presensi tersimpan aman di memori perangkat dan otomatis disinkronkan ke <strong>DB_MASTER_PRESENSI</strong>. Santri dengan status izin aktif (IP/PS) otomatis tercatat sesuai izinnya.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: PORTAL WALI SANTRI                                          -->
+  <!-- =================================================================== -->
+  <section id="viewWali" class="hidden">
+    <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+      <div>
+        <span class="badge badge-cyan">PORTAL WALI SANTRI</span>
+        <h2 style="font-size:1.25rem; font-weight:800; margin-top:4px;" id="waliGreeting">Assalamu'alaikum, Wali Santri</h2>
+        <p style="font-size:0.84rem; color:var(--text-muted);" id="waliPhoneInfo">-</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <select id="waliAnakSelect" class="select" style="width:auto; min-width:210px;" onchange="loadWaliChildDashboard()"></select>
+        <button class="btn btn-outline btn-sm" onclick="loadWaliChildDashboard()">↻ Muat Ulang</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Saldo Uang Saku</div>
+        <div class="stat-val" style="color:var(--primary);" id="waliSaldo">Rp0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Terpakai Hari Ini</div>
+        <div class="stat-val" id="waliTerpakaiHariIni">Rp0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Batas Harian Aktif</div>
+        <div class="stat-val" style="color:var(--amber);" id="waliBatasHarianText">Tanpa Batas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Status Keberadaan</div>
+        <div class="stat-val" style="font-size:1.15rem;" id="waliStatusKeberadaan">DI PONDOK</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchWaliTab('keuangan', this)">💳 Saldo, Batas Harian &amp; Mutasi</button>
+      <button class="tab-btn" onclick="switchWaliTab('perizinan', this)">🏠 Perizinan Pulang (IP / PS)</button>
+    </div>
+
+    <div id="waliTabKeuangan">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+        <div class="card">
+          <div class="card-title">Atur Batas Belanja Harian Santri</div>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
+            Batasi maksimal jajan anak per hari di kantin. Isi <strong>0</strong> jika ingin menonaktifkan batas harian.
+          </p>
+          <div class="field-group">
+            <label class="field-label">Nominal Batas Maksimal Per Hari (Rp)</label>
+            <input type="number" id="inputBatasHarianWali" class="input" placeholder="Contoh: 15000" min="0" step="1000" />
+          </div>
+          <button class="btn btn-primary" onclick="saveBatasHarianFromWali()">Simpan Batas Harian</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Informasi Top-Up Uang Saku</div>
+          <div id="waliTopUpBox" style="font-size:0.86rem; line-height:1.65; color:var(--text-main);">
+            Memuat informasi rekening bendahara...
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Riwayat Mutasi Keuangan Santri</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Saldo Akhir</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="waliMutasiBody">
+              <tr><td colspan="5">Memuat mutasi...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="waliTabPerizinan" class="hidden">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:20px;">
+        <div class="card">
+          <div class="card-title">Ajukan Permohonan Izin Pulang</div>
+          <div class="field-group">
+            <label class="field-label">Jenis Izin</label>
+            <select id="izinJenis" class="select">
+              <option value="IP">IP — Izin Pulang (Keperluan Keluarga)</option>
+              <option value="PS">PS — Pulang Sakit / Berobat</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Tanggal Mulai Izin</label>
+            <input type="date" id="izinTglMulai" class="input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Rencana Tanggal Kembali</label>
+            <input type="date" id="izinTglKembali" class="input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Alasan Lengkap</label>
+            <textarea id="izinAlasan" class="textarea" rows="3" placeholder="Tuliskan alasan permohonan izin..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitIzinWali()">Kirim Permohonan &amp; Konfirmasi WA Ustadz</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Konfirmasi Kedatangan Kembali ke Pondok</div>
+          <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55; margin-bottom:16px;">
+            Apabila ananda sudah tiba kembali di pondok pesantren setelah masa izin selesai, silakan tekan tombol konfirmasi di bawah agar presensi harian kembali aktif.
+          </p>
+          <button class="btn btn-cyan" id="btnKonfirmasiKembali" onclick="konfirmasiAnakKembali()">✅ Konfirmasi Santri Sudah Kembali ke Pondok</button>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+          <div class="card-title">Riwayat Perizinan Anak</div>
+          <div id="waliRiwayatIzinList" style="font-size:0.84rem; color:var(--text-muted);">Memuat riwayat...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 3: PORTAL USTADZ & PENGASUH                                    -->
+  <!-- =================================================================== -->
+  <section id="viewUstadz" class="hidden">
+    <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+      <div>
+        <span class="badge badge-blue">PORTAL USTADZ &amp; PENGASUH</span>
+        <h2 style="font-size:1.25rem; font-weight:800; margin-top:4px;">Monitoring Kehadiran &amp; ACC Perizinan</h2>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input type="date" id="ustadzTanggal" class="input" style="width:auto;" onchange="loadUstadzData()" />
+        <select id="ustadzFilterKamar" class="select" style="width:auto;" onchange="loadUstadzData()">
+          <option value="ALL">Semua Kamar</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="loadUstadzData()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchUstadzTab('matriks', this)">📊 Matriks Kehadiran Harian</button>
+      <button class="tab-btn" onclick="switchUstadzTab('izin', this)">📝 Permohonan &amp; Status Izin Santri</button>
+    </div>
+
+    <div id="ustadzTabMatriks" class="card">
+      <div class="card-title">
+        <span>Tabel Kehadiran Santri</span>
+        <span style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">Klik sel kosong (·) untuk menandai T (Telat), S (Sakit), atau TJ (Tanpa Izin)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="ustadzMatrixHead"></thead>
+          <tbody id="ustadzMatrixBody">
+            <tr><td>Memuat data kehadiran...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="ustadzTabIzin" class="hidden">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Santri Di Pondok</div>
+          <div class="stat-val" style="color:var(--primary);" id="statDiPondok">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Izin Pulang (IP)</div>
+          <div class="stat-val" style="color:var(--cyan);" id="statIP">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pulang Sakit (PS)</div>
+          <div class="stat-val" style="color:var(--crimson);" id="statPS">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Daftar Permohonan Izin &amp; Riwayat</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Izin</th>
+                <th>Santri</th>
+                <th>Kamar</th>
+                <th>Jenis</th>
+                <th>Mulai — Kembali</th>
+                <th>Alasan</th>
+                <th>Status</th>
+                <th>Aksi Ustadz</th>
+              </tr>
+            </thead>
+            <tbody id="ustadzIzinBody">
+              <tr><td colspan="8">Memuat data perizinan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 4A: TERMINAL KASIR KANTIN                                      -->
+  <!-- =================================================================== -->
+  <section id="viewKasir" class="hidden">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:22px;">
+      <div class="card">
+        <span class="badge badge-crimson">TERMINAL KASIR KANTIN</span>
+        <h2 style="font-size:1.25rem; font-weight:800; margin:6px 0 14px;">Pembayaran Non-Tunai Santri</h2>
+
+        <div class="field-group">
+          <label class="field-label">1. Tap Kartu NFC / Ketik ID atau Nama Santri</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="kasirScanInput" class="input mono" placeholder="Scan NFC / ID / Nama..." autocomplete="off" />
+            <button class="btn btn-outline" onclick="cariSantriKasir()">Cari</button>
+          </div>
+        </div>
+
+        <div id="kasirSantriCard" class="hidden" style="background:var(--bg-subtle); border:1px solid var(--border-strong); border-radius:var(--radius-md); padding:14px; margin-bottom:16px;">
+          <div style="font-weight:800; font-size:1.05rem;" id="kasirNamaSantri">-</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);" id="kasirKamarSantri">-</div>
+          <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
+            <div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">SALDO SAAT INI</div>
+              <div style="font-weight:800; color:var(--primary); font-size:1.1rem;" id="kasirSaldoSantri">Rp0</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.74rem; color:var(--text-muted);">SISA LIMIT HARI INI</div>
+              <div style="font-weight:800; color:var(--amber); font-size:1.05rem;" id="kasirLimitSantri">Tanpa Batas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">2. Nominal Belanja (Rp)</label>
+          <input type="number" id="kasirNominal" class="input mono" placeholder="Contoh: 5000" min="100" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">3. Keterangan Item Belanja</label>
+          <input type="text" id="kasirKeterangan" class="input" placeholder="Contoh: Jajan & Air Mineral" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">4. PIN Kartu Santri (4 Digit)</label>
+          <input type="password" id="kasirPin" class="input mono" maxlength="4" inputmode="numeric" placeholder="••••" style="letter-spacing:6px; font-size:1.2rem; text-align:center;" />
+        </div>
+
+        <button class="btn btn-crimson btn-lg" style="width:100%;" id="btnBayarKasir" onclick="submitBayarKasir()">Proses Pembayaran Kantin</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Struk Transaksi Terakhir</div>
+        <div id="kasirStrukBox" style="background:var(--bg-subtle); border-radius:var(--radius-md); padding:20px; font-size:0.88rem; color:var(--text-muted); line-height:1.7;">
+          Belum ada transaksi pada sesi kasir ini.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 4B: PORTAL BENDAHARA                                           -->
+  <!-- =================================================================== -->
+  <section id="viewBendahara" class="hidden">
+    <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+      <div>
+        <span class="badge badge-blue">PORTAL BENDAHARA PESANTREN</span>
+        <h2 style="font-size:1.25rem; font-weight:800; margin-top:4px;">Top-Up Saldo, Rekonsiliasi Kas &amp; Laporan Wali</h2>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="bendaharaBulanSelect" class="select" style="width:auto;" onchange="loadBendaharaData()">
+          <option value="JAN">JAN</option><option value="FEB">FEB</option><option value="MAR">MAR</option>
+          <option value="APR">APR</option><option value="MEI">MEI</option><option value="JUN">JUN</option>
+          <option value="JUL">JUL</option><option value="AGU">AGU</option><option value="SEP">SEP</option>
+          <option value="OKT">OKT</option><option value="NOV">NOV</option><option value="DES">DES</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="loadBendaharaData()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Kas Seharusnya Di Bendahara</div>
+        <div class="stat-val" style="color:var(--primary);" id="benKasSeharusnya">Rp0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Saldo Aktif Santri</div>
+        <div class="stat-val" id="benTotalSaldoSantri">Rp0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Pencairan Dana Kantin</div>
+        <div class="stat-val" style="color:var(--amber);" id="benTotalPencairan">Rp0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Selisih Rekonsiliasi</div>
+        <div class="stat-val" id="benSelisih">Rp0</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:20px;">
+      <div class="card">
+        <div class="card-title">Input Top-Up Saldo Santri</div>
+        <div class="field-group">
+          <label class="field-label">Pilih Santri</label>
+          <select id="benTopUpSantri" class="select"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Nominal Top-Up (Rp)</label>
+          <input type="number" id="benTopUpNominal" class="input mono" placeholder="Contoh: 100000" min="1000" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Keterangan</label>
+          <input type="text" id="benTopUpKet" class="input" placeholder="Contoh: Transfer Wali Santri" />
+        </div>
+        <button class="btn btn-primary" onclick="submitBendaharaTrx('TOPUP')">Simpan Top-Up Saldo</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pencairan Kas Belanja Kantin</div>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
+          Catat penarikan/pencairan uang tunai dari bendahara ke pengelola kantin berdasarkan akumulasi transaksi non-tunai santri.
+        </p>
+        <div class="field-group">
+          <label class="field-label">Nominal Pencairan Kas (Rp)</label>
+          <input type="number" id="benCairNominal" class="input mono" placeholder="Contoh: 500000" min="1000" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Keterangan Pencairan</label>
+          <input type="text" id="benCairKet" class="input" placeholder="Contoh: Pencairan Belanja Kantin Pekan 1" />
+        </div>
+        <button class="btn btn-indigo" onclick="submitBendaharaTrx('PENARIKAN_KAS')">Catat Pencairan Kas</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Daftar Saldo &amp; Batas Belanja Harian Santri</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Santri</th>
+              <th>Kamar</th>
+              <th>Saldo Saat Ini</th>
+              <th>Terpakai Hari Ini</th>
+              <th>Batas Harian</th>
+              <th>Atur Limit</th>
+            </tr>
+          </thead>
+          <tbody id="benSaldoTableBody">
+            <tr><td colspan="7">Memuat data saldo...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Rekap Keuangan Bulanan &amp; Kirim Laporan WhatsApp Wali</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Santri</th>
+              <th>Wali</th>
+              <th>Saldo Awal</th>
+              <th>Top-Up Bulan Ini</th>
+              <th>Belanja Bulan Ini</th>
+              <th>Saldo Akhir</th>
+              <th>Kirim WA</th>
+            </tr>
+          </thead>
+          <tbody id="benRekapBulanBody">
+            <tr><td colspan="7">Memuat rekap bulanan...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= MODAL GERBANG SANDI PERAN ================= -->
+<div id="roleGateModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="roleGateTitle">Verifikasi Akses</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+      Masukkan kata sandi akses sesuai yang tercantum pada tab <strong>SETTING</strong>.
+    </p>
+    <div class="field-group">
+      <label class="field-label">Kata Sandi Akses</label>
+      <input type="password" id="roleGatePassword" class="input" placeholder="Masukkan kata sandi..." onkeydown="if(event.key==='Enter') submitRoleGate()" />
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModals()">Batal</button>
+      <button class="btn btn-primary" id="btnSubmitRoleGate" onclick="submitRoleGate()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL LOGIN WALI SANTRI ================= -->
+<div id="waliLoginModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Login Portal Wali Santri</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Nomor WhatsApp / HP Wali Terdaftar</label>
+      <input type="tel" id="waliHpInput" class="input" placeholder="Contoh: 081234567890" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password Wali</label>
+      <input type="password" id="waliPassInput" class="input" placeholder="Masukkan password wali..." onkeydown="if(event.key==='Enter') submitWaliLogin()" />
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModals()">Batal</button>
+      <button class="btn btn-cyan" id="btnSubmitWaliLogin" onclick="submitWaliLogin()">Login Wali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL KONFIRMASI ABSENSI USTADZ ================= -->
+<div id="ustadzAbsenModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Konfirmasi Status Kehadiran</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <p id="ustadzAbsenInfo" style="font-size:0.88rem; margin-bottom:16px; line-height:1.5;">-</p>
+    <div style="display:grid; gap:10px;">
+      <button class="btn btn-primary" onclick="submitUstadzAbsence('T')">T — Terlambat Hadir</button>
+      <button class="btn btn-cyan" onclick="submitUstadzAbsence('S')">S — Sakit (Di Pondok)</button>
+      <button class="btn btn-crimson" onclick="submitUstadzAbsence('TJ')">TJ — Tanpa Izin / Alfa</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox" class="toast hidden"></div>
+
+<script>
+  // =========================================================================
+  // KONFIGURASI KONEKSI API GOOGLE APPS SCRIPT
+  // Ganti URL di bawah dengan Web App URL (/exec) hasil Deploy Apps Script Anda
+  // =========================================================================
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwm-QiBnpHGE6LBwHDhDi3o9vbvw_pXtLbu3sHGUZDZWnhgD64TQJYG3SudoZi5cMRY/exec';
+  const APP_CLIENT_KEY = 'ALAFIK-PORTAL-2026-SECURE-KEY';
+
+  const QUEUE_STORAGE_KEY = 'PESANTREN_PRESENSI_QUEUE_V3';
+  const BULAN_LIST = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+
+  let APP = {
+    sessionToken: '',
+    currentRole: '',
+    setting: {},
+    jadwal: [],
+    santriKiosk: [],
+    santriByUid: {},
+    santriById: {},
+    selectedSesiKode: '',
+    lastTapCooldown: {},
+    recentTaps: [],
+    pendingRole: '',
+    waliSession: null,
+    kasirSelectedSantri: null,
+    ustadzSelectedCell: null
+  };
+
+  // =========================================================================
+  // CLIENT API CALLER (FETCH JSON AMAN LINTAS DOMAIN)
+  // =========================================================================
+  async function callApi(action, payload = {}) {
+    if (!API_URL || API_URL.includes('TEMPEL_URL_EXEC')) {
+      throw new Error('URL API Apps Script belum dipasang pada variabel API_URL di index.html.');
+    }
+
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        action: action,
+        appKey: APP_CLIENT_KEY,
+        token: APP.sessionToken,
+        payload: payload
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error('Gagal terhubung ke server API (HTTP ' + res.status + ')');
+    }
+
+    const data = await res.json();
+    if (data && data.authError) {
+      APP.sessionToken = '';
+      APP.currentRole = '';
+      showView('viewHome');
+      showToast(data.message || 'Sesi berakhir, silakan login ulang.', 'err');
+      throw new Error(data.message || 'Unauthorized');
+    }
+    return data;
+  }
+
+  // =========================================================================
+  // INISIALISASI HALAMAN
+  // =========================================================================
+  window.addEventListener('DOMContentLoaded', () => {
+    startLiveClock();
+    updateQueueBadge();
+    setDefaultDates();
+    loadInitialPortalConfig();
+
+    const nfcInput = document.getElementById('nfcScanInput');
+    if (nfcInput) {
+      nfcInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleNfcTapInput(nfcInput.value);
+          nfcInput.value = '';
+        }
+      });
+    }
+
+    const kasirInput = document.getElementById('kasirScanInput');
+    if (kasirInput) {
+      kasirInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          cariSantriKasir();
+        }
+      });
+    }
+
+    setInterval(() => {
+      const q = getOfflineQueue();
+      if (q.length > 0 && navigator.onLine && APP.sessionToken) {
+        syncOfflineQueue(false);
+      }
+    }, 45000);
+  });
+
+  function setDefaultDates() {
+    const today = new Date().toISOString().slice(0, 10);
+    const uTgl = document.getElementById('ustadzTanggal');
+    const iMulai = document.getElementById('izinTglMulai');
+    if (uTgl) uTgl.value = today;
+    if (iMulai) iMulai.value = today;
+
+    const bSel = document.getElementById('bendaharaBulanSelect');
+    if (bSel) bSel.value = BULAN_LIST[new Date().getMonth()];
+  }
+
+  async function loadInitialPortalConfig() {
+    setSyncState('warn', 'Menghubungkan API...');
+    try {
+      const res = await callApi('getPublicPortalConfig', {});
+      if (!res || !res.ok) {
+        setSyncState('err', res?.message || 'Gagal memuat config');
+        return;
+      }
+      APP.setting = res.setting || {};
+      APP.jadwal = res.jadwal || [];
+      APP.santriKiosk = res.santriKiosk || [];
+      APP.santriByUid = {};
+      APP.santriById = {};
+
+      APP.santriKiosk.forEach(s => {
+        if (s.uidNfc) APP.santriByUid[s.uidNfc.toUpperCase()] = s;
+        if (s.idSantri) APP.santriById[s.idSantri.toUpperCase()] = s;
+      });
+
+      applyBranding();
+      populateSesiDropdown();
+      detectActiveSesi();
+      setSyncState('ok', `Terhubung (${APP.santriKiosk.length} Santri)`);
+    } catch (err) {
+      setSyncState('err', 'API Belum Terhubung');
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  function applyBranding() {
+    const s = APP.setting;
+    if (s.Nama_Instansi) {
+      document.getElementById('navInstansi').textContent = s.Nama_Instansi;
+      document.getElementById('heroTitle').textContent = s.Nama_Instansi;
+    }
+    if (s.Alamat_Instansi) {
+      document.getElementById('navAlamat').textContent = s.Alamat_Instansi;
+    }
+    if (s.Link_Logo) {
+      document.getElementById('navLogo').src = s.Link_Logo;
+    }
+    if (s.Link_Background) {
+      document.getElementById('bgLayer').style.backgroundImage = `url('${s.Link_Background}')`;
+    }
+  }
+
+  // =========================================================================
+  // JAM REAL-TIME & DETEKSI SESI JADWAL OTOMATIS
+  // =========================================================================
+  function startLiveClock() {
+    const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const bulanIndo = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    const tick = () => {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss}`;
+      document.getElementById('liveDate').textContent = `${hariList[now.getDay()]}, ${now.getDate()} ${bulanIndo[now.getMonth()]} ${now.getFullYear()}`;
+      detectActiveSesi();
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function timeToMinutes(hm) {
+    const parts = String(hm || '00:00').split(':');
+    return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+  }
+
+  function detectActiveSesi() {
+    if (!APP.jadwal.length) return;
+    const now = new Date();
+    const curMin = now.getHours() * 60 + now.getMinutes();
+
+    let found = APP.jadwal.find(j => {
+      const m1 = timeToMinutes(j.mulai);
+      const m2 = timeToMinutes(j.selesai);
+      return curMin >= m1 && curMin <= m2;
+    });
+
+    if (!found) found = APP.jadwal[0];
+
+    const banner = document.getElementById('activeSesiBanner');
+    if (banner && found) {
+      banner.textContent = `Sesi Jadwal: ${found.nama} (${found.mulai} - ${found.selesai})`;
+    }
+
+    if (!APP.selectedSesiKode && found) {
+      APP.selectedSesiKode = found.kode;
+      const sel = document.getElementById('manualSesiSelect');
+      if (sel) sel.value = found.kode;
+      updateKioskSesiHeader();
+    }
+  }
+
+  function populateSesiDropdown() {
+    const sel = document.getElementById('manualSesiSelect');
+    if (!sel) return;
+    sel.innerHTML = APP.jadwal.map(j => `<option value="${j.kode}">${esc(j.nama)} (${esc(j.mulai)}-${esc(j.selesai)})</option>`).join('');
+  }
+
+  function onManualSesiChange() {
+    APP.selectedSesiKode = document.getElementById('manualSesiSelect').value;
+    updateKioskSesiHeader();
+    focusNfcInput();
+  }
+
+  function updateKioskSesiHeader() {
+    const j = APP.jadwal.find(x => x.kode === APP.selectedSesiKode) || APP.jadwal[0];
+    if (!j) return;
+    document.getElementById('kioskSesiJudul').textContent = `Sesi Aktif: ${j.nama} (${j.kode})`;
+    document.getElementById('kioskSesiWaktu').textContent = `Jam: ${j.mulai} – ${j.selesai} | Batas Telat: ${j.batasTelat}`;
+  }
+
+  // =========================================================================
+  // NAVIGASI HALAMAN & AUTENTIKASI TOKEN SESI
+  // =========================================================================
+  function showView(viewId) {
+    ['viewHome', 'viewPresensi', 'viewWali', 'viewUstadz', 'viewKasir', 'viewBendahara'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById(viewId).classList.remove('hidden');
+    document.getElementById('btnHome').classList.toggle('hidden', viewId === 'viewHome');
+  }
+
+  async function goHomeAndLogout() {
+    if (APP.sessionToken) {
+      try { await callApi('logoutSession', {}); } catch (e) {}
+    }
+    APP.sessionToken = '';
+    APP.currentRole = '';
+    APP.waliSession = null;
+    APP.kasirSelectedSantri = null;
+    showView('viewHome');
+  }
+
+  function closeModals() {
+    document.getElementById('roleGateModal').classList.add('hidden');
+    document.getElementById('waliLoginModal').classList.add('hidden');
+    document.getElementById('ustadzAbsenModal').classList.add('hidden');
+  }
+
+  function openRoleGate(roleKey, titleText) {
+    APP.pendingRole = roleKey;
+    document.getElementById('roleGateTitle').textContent = titleText;
+    const inp = document.getElementById('roleGatePassword');
+    inp.value = '';
+    document.getElementById('roleGateModal').classList.remove('hidden');
+    setTimeout(() => inp.focus(), 80);
+  }
+
+  async function submitRoleGate() {
+    const pw = document.getElementById('roleGatePassword').value;
+    if (!pw) {
+      showToast('Masukkan kata sandi terlebih dahulu.', 'err');
+      return;
+    }
+    const btn = document.getElementById('btnSubmitRoleGate');
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa...';
+
+    try {
+      const res = await callApi('verifyRolePassword', { roleKey: APP.pendingRole, password: pw });
+      if (!res || !res.ok) {
+        showToast(res?.message || 'Kata sandi salah.', 'err');
+        return;
+      }
+      APP.sessionToken = res.token;
+      APP.currentRole = res.role;
+      closeModals();
+
+      if (APP.pendingRole === 'HALAMAN_PRESENSI') {
+        showView('viewPresensi');
+        updateKioskSesiHeader();
+        focusNfcInput();
+      } else if (APP.pendingRole === 'HALAMAN_KASIR') {
+        showView('viewKasir');
+        setTimeout(() => document.getElementById('kasirScanInput').focus(), 100);
+      } else if (APP.pendingRole === 'USTADZ') {
+        showView('viewUstadz');
+        loadUstadzData();
+      } else if (APP.pendingRole === 'BENDAHARA') {
+        showView('viewBendahara');
+        loadBendaharaData();
+      }
+    } catch (err) {
+      showToast('Terjadi kesalahan: ' + (err.message || err), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Masuk';
+    }
+  }
+
+  function openWaliLoginModal() {
+    document.getElementById('waliHpInput').value = '';
+    document.getElementById('waliPassInput').value = '';
+    document.getElementById('waliLoginModal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('waliHpInput').focus(), 80);
+  }
+
+  async function submitWaliLogin() {
+    const hp = document.getElementById('waliHpInput').value;
+    const pw = document.getElementById('waliPassInput').value;
+    const btn = document.getElementById('btnSubmitWaliLogin');
+    btn.disabled = true;
+    btn.textContent = 'Masuk...';
+
+    try {
+      const res = await callApi('loginWaliSantri', { noHpWali: hp, passwordWali: pw });
+      if (!res || !res.ok) {
+        showToast(res?.message || 'Login Wali gagal.', 'err');
+        return;
+      }
+      APP.sessionToken = res.token;
+      APP.currentRole = 'WALI';
+      APP.waliSession = res;
+      closeModals();
+      renderWaliPortal();
+      showView('viewWali');
+    } catch (err) {
+      showToast('Error login: ' + (err.message || err), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Login Wali';
+    }
+  }
+
+  // =========================================================================
+  // TERMINAL PRESENSI NFC & ANTREAN OFFLINE
+  // =========================================================================
+  function focusNfcInput() {
+    const inp = document.getElementById('nfcScanInput');
+    if (inp) inp.focus();
+  }
+
+  function handleNfcTapInput(rawCode) {
+    const clean = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (!clean) return;
+
+    const uidOnly = clean.replace(/[^A-Z0-9]/g, '');
+    const santri = APP.santriByUid[uidOnly] || APP.santriById[clean];
+    if (!santri) {
+      showToast(`Kartu / ID "${clean}" tidak terdaftar!`, 'err');
+      return;
+    }
+
+    const cooldownSec = Number(APP.setting.Cooldown_Tap_Detik || 15);
+    const nowMs = Date.now();
+    const lastMs = APP.lastTapCooldown[santri.idSantri] || 0;
+    if ((nowMs - lastMs) < cooldownSec * 1000) {
+      showToast(`${santri.namaSantri} baru saja melakukan tap.`, 'err');
+      return;
+    }
+    APP.lastTapCooldown[santri.idSantri] = nowMs;
+
+    const now = new Date();
+    const jamStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const sesiObj = APP.jadwal.find(j => j.kode === APP.selectedSesiKode) || APP.jadwal[0];
+    const kodeSesi = sesiObj ? sesiObj.kode : 'SHUBUH';
+
+    let statusKode = 'H';
+    if (sesiObj && sesiObj.batasTelat && timeToMinutes(jamStr) > timeToMinutes(sesiObj.batasTelat)) {
+      statusKode = 'T';
+    }
+
+    const rec = {
+      idSantri: santri.idSantri,
+      uidNfc: santri.uidNfc,
+      namaSantri: santri.namaSantri,
+      kamar: santri.kamar,
+      bulanIndex: now.getMonth(),
+      tanggal: now.getDate(),
+      kodeSesi,
+      statusKode,
+      jam: jamStr,
+      sumber: 'NFC'
+    };
+
+    const q = getOfflineQueue();
+    q.push(rec);
+    saveOfflineQueue(q);
+
+    document.getElementById('scanResultBox').classList.remove('hidden');
+    document.getElementById('resStatusTag').textContent = statusKode === 'T' ? 'TERCATAT (TERLAMBAT)' : 'HADIR TEPAT WAKTU';
+    document.getElementById('resNama').textContent = santri.namaSantri;
+    document.getElementById('resDetail').textContent = `${santri.idSantri} • Kamar ${santri.kamar || '-'} • Sesi ${kodeSesi}`;
+    document.getElementById('resJam').textContent = jamStr;
+
+    APP.recentTaps.unshift(rec);
+    renderRecentTaps();
+    showToast(`Presensi ${santri.namaSantri} (${jamStr}) tersimpan.`, 'ok');
+
+    if (navigator.onLine) {
+      syncOfflineQueue(false);
+    }
+  }
+
+  function renderRecentTaps() {
+    document.getElementById('sessionTapTotal').textContent = `${APP.recentTaps.length} Santri`;
+    const box = document.getElementById('recentTapsList');
+    if (!APP.recentTaps.length) {
+      box.innerHTML = 'Belum ada aktivitas tap pada sesi ini.';
+      return;
+    }
+    box.innerHTML = APP.recentTaps.slice(0, 30).map(t => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+        <div>
+          <strong style="color:var(--text-main);">${esc(t.namaSantri)}</strong>
+          <div style="font-size:0.76rem;">Kamar ${esc(t.kamar || '-')} • ${esc(t.kodeSesi)}</div>
+        </div>
+        <span class="badge ${t.statusKode === 'T' ? 'badge-amber' : 'badge-blue'} mono">${esc(t.jam)} (${t.statusKode})</span>
+      </div>
+    `).join('');
+  }
+
+  function getOfflineQueue() {
+    try { return JSON.parse(localStorage.getItem(QUEUE_STORAGE_KEY) || '[]'); } catch (e) { return []; }
+  }
+
+  function saveOfflineQueue(arr) {
+    localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(arr));
+    updateQueueBadge();
+  }
+
+  function updateQueueBadge() {
+    const count = getOfflineQueue().length;
+    const btnSpan = document.getElementById('queueCountBtn');
+    if (btnSpan) btnSpan.textContent = count;
+  }
+
+  async function syncOfflineQueue(manualClick) {
+    const q = getOfflineQueue();
+    if (!q.length) {
+      if (manualClick) showToast('Semua data presensi sudah tersinkron.', 'ok');
+      return;
+    }
+    setSyncState('warn', `Menyinkronkan (${q.length})...`);
+    try {
+      const res = await callApi('syncBatchPresensi', { records: q });
+      if (res && res.ok) {
+        saveOfflineQueue([]);
+        setSyncState('ok', 'Tersinkron ke Server');
+        if (manualClick) showToast(`Berhasil menyinkronkan ${res.count} data presensi.`, 'ok');
+      } else {
+        setSyncState('err', 'Gagal Sinkron');
+        if (manualClick) showToast(res?.message || 'Gagal sinkronisasi.', 'err');
+      }
+    } catch (err) {
+      setSyncState('err', 'Offline / Tertunda');
+      if (manualClick) showToast('Koneksi bermasalah: ' + (err.message || err), 'err');
+    }
+  }
+
+  function clearLocalQueueConfirm() {
+    const q = getOfflineQueue();
+    if (!q.length) {
+      showToast('Antrean lokal sudah kosong.', 'ok');
+      return;
+    }
+    if (confirm(`Hapus ${q.length} data antrean presensi yang belum terkirim di browser ini?`)) {
+      saveOfflineQueue([]);
+      showToast('Antrean lokal berhasil dibersihkan.', 'ok');
+    }
+  }
+
+  // =========================================================================
+  // PORTAL WALI SANTRI
+  // =========================================================================
+  function renderWaliPortal() {
+    const ws = APP.waliSession;
+    if (!ws) return;
+    document.getElementById('waliGreeting').textContent = `Assalamu'alaikum, ${ws.wali.namaWali}`;
+    document.getElementById('waliPhoneInfo').textContent = `No. HP Terdaftar: ${ws.wali.noHpWali}`;
+
+    const sel = document.getElementById('waliAnakSelect');
+    sel.innerHTML = ws.anakList.map(a => `<option value="${a.idSantri}">${esc(a.namaSantri)} (${esc(a.kamar || '-')})</option>`).join('');
+    loadWaliChildDashboard();
+  }
+
+  function switchWaliTab(tabName, btnEl) {
+    document.querySelectorAll('#viewWali .tab-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    document.getElementById('waliTabKeuangan').classList.toggle('hidden', tabName !== 'keuangan');
+    document.getElementById('waliTabPerizinan').classList.toggle('hidden', tabName !== 'perizinan');
+  }
+
+  async function loadWaliChildDashboard() {
+    const idSantri = document.getElementById('waliAnakSelect').value;
+    if (!idSantri) return;
+
+    try {
+      const res = await callApi('getSantriKeuanganOverview', { idSantri });
+      const s = res.saldo || {};
+      document.getElementById('waliSaldo').textContent = formatRp(s.saldoSaatIni);
+      document.getElementById('waliTerpakaiHariIni').textContent = formatRp(s.terpakaiHariIni);
+      document.getElementById('waliBatasHarianText').textContent = s.batasHarian > 0 ? formatRp(s.batasHarian) : 'Tanpa Batas';
+      document.getElementById('inputBatasHarianWali').value = s.batasHarian || 0;
+
+      const tu = res.topUpInfo || {};
+      document.getElementById('waliTopUpBox').innerHTML = `
+        <div><strong>Bank Tujuan:</strong> ${esc(tu.bank || '-')}</div>
+        <div><strong>No. Rekening:</strong> <span class="mono">${esc(tu.noRekening || '-')}</span></div>
+        <div><strong>Atas Nama:</strong> ${esc(tu.atasNama || '-')}</div>
+        <div style="margin-top:10px;">
+          ${tu.waBendahara ? `<a class="btn btn-primary btn-sm" target="_blank" href="https://wa.me/${tu.waBendahara}?text=${encodeURIComponent('Assalamualaikum Bendahara, saya ingin konfirmasi Top-Up saldo santri.')}">Konfirmasi Transfer via WA Bendahara</a>` : ''}
+        </div>
+      `;
+
+      const tbody = document.getElementById('waliMutasiBody');
+      if (!res.mutasi || !res.mutasi.length) {
+        tbody.innerHTML = '<tr><td colspan="5">Belum ada riwayat transaksi.</td></tr>';
+      } else {
+        tbody.innerHTML = res.mutasi.map(m => `
+          <tr>
+            <td class="mono">${esc(m.waktu)}</td>
+            <td><span class="badge ${m.jenis === 'TOPUP' ? 'badge-blue' : 'badge-crimson'}">${esc(m.jenis)}</span></td>
+            <td class="mono" style="font-weight:700;">${m.jenis === 'TOPUP' ? '+' : '-'}${formatRp(m.nominal)}</td>
+            <td class="mono">${formatRp(m.saldoSesudah)}</td>
+            <td>${esc(m.keterangan)}</td>
+          </tr>
+        `).join('');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+
+    try {
+      const resIzin = await callApi('getStatusAndRiwayatIzin', { idSantriFilter: idSantri });
+      const anak = (resIzin.statusSantri || []).find(x => x.idSantri === idSantri);
+      const st = anak ? anak.statusKeberadaan : 'DI_PONDOK';
+      document.getElementById('waliStatusKeberadaan').textContent = st.replace('_', ' ');
+
+      const listBox = document.getElementById('waliRiwayatIzinList');
+      if (!resIzin.riwayat || !resIzin.riwayat.length) {
+        listBox.innerHTML = 'Belum ada riwayat perizinan.';
+      } else {
+        listBox.innerHTML = resIzin.riwayat.map(r => `
+          <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>${esc(r.jenisIzin)} (${esc(r.tglMulai)} s/d ${esc(r.rencanaKembali || '-')})</strong>
+              <span class="badge ${r.status === 'AKTIF' ? 'badge-amber' : r.status === 'SELESAI' ? 'badge-blue' : 'badge-gray'}">${esc(r.status)}</span>
+            </div>
+            <div style="margin-top:4px;">${esc(r.alasan)}</div>
+          </div>
+        `).join('');
+      }
+    } catch (err) {}
+  }
+
+  async function saveBatasHarianFromWali() {
+    const idSantri = document.getElementById('waliAnakSelect').value;
+    const batasHarian = Number(document.getElementById('inputBatasHarianWali').value || 0);
+    try {
+      const res = await callApi('updateBatasHarianSantri', { idSantri, batasHarian });
+      if (res && res.ok) {
+        showToast(res.message, 'ok');
+        loadWaliChildDashboard();
+      } else {
+        showToast(res?.message || 'Gagal menyimpan batas harian.', 'err');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  async function submitIzinWali() {
+    const idSantri = document.getElementById('waliAnakSelect').value;
+    const jenisIzin = document.getElementById('izinJenis').value;
+    const tglMulai = document.getElementById('izinTglMulai').value;
+    const rencanaKembali = document.getElementById('izinTglKembali').value;
+    const alasan = document.getElementById('izinAlasan').value;
+
+    try {
+      const res = await callApi('submitPerizinanWali', { idSantri, jenisIzin, tglMulai, rencanaKembali, alasan });
+      if (!res || !res.ok) {
+        showToast(res?.message || 'Gagal mengajukan izin.', 'err');
+        return;
+      }
+      showToast(res.message, 'ok');
+      document.getElementById('izinAlasan').value = '';
+      loadWaliChildDashboard();
+      if (res.waUrl) window.open(res.waUrl, '_blank');
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  async function konfirmasiAnakKembali() {
+    const idSantri = document.getElementById('waliAnakSelect').value;
+    if (!confirm('Konfirmasi bahwa santri sudah tiba kembali di pondok pesantren?')) return;
+    try {
+      const res = await callApi('confirmKedatanganWali', { idIzin: '', idSantri });
+      if (res && res.ok) {
+        showToast(res.message, 'ok');
+        loadWaliChildDashboard();
+      } else {
+        showToast(res?.message || 'Tidak ada izin aktif.', 'err');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  // =========================================================================
+  // PORTAL USTADZ & PENGASUH
+  // =========================================================================
+  function switchUstadzTab(tab, btnEl) {
+    document.querySelectorAll('#viewUstadz .tab-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    document.getElementById('ustadzTabMatriks').classList.toggle('hidden', tab !== 'matriks');
+    document.getElementById('ustadzTabIzin').classList.toggle('hidden', tab !== 'izin');
+  }
+
+  async function loadUstadzData() {
+    const tgl = document.getElementById('ustadzTanggal').value;
+    const kamar = document.getElementById('ustadzFilterKamar').value;
+
+    try {
+      const res = await callApi('getUstadzDailyBoard', { tanggalISO: tgl, filterKamar: kamar });
+      const kSel = document.getElementById('ustadzFilterKamar');
+      if (kSel.options.length <= 1 && res.kamars) {
+        res.kamars.forEach(k => {
+          const opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = 'Kamar ' + k;
+          kSel.appendChild(opt);
+        });
+      }
+
+      const thead = document.getElementById('ustadzMatrixHead');
+      thead.innerHTML = `<tr>
+        <th>No</th><th>Nama Santri</th><th>Kamar</th><th>Status</th>
+        ${(res.jadwal || []).map(j => `<th>${esc(j.kode)}</th>`).join('')}
+      </tr>`;
+
+      const tbody = document.getElementById('ustadzMatrixBody');
+      if (!res.matrix || !res.matrix.length) {
+        tbody.innerHTML = '<tr><td colspan="10">Tidak ada data santri.</td></tr>';
+      } else {
+        tbody.innerHTML = res.matrix.map(row => `
+          <tr>
+            <td>${row.no}</td>
+            <td><strong>${esc(row.namaSantri)}</strong></td>
+            <td>${esc(row.kamar || '-')}</td>
+            <td><span class="badge ${row.statusKeberadaan === 'DI_PONDOK' ? 'badge-blue' : 'badge-amber'}">${esc(row.statusKeberadaan)}</span></td>
+            ${(res.jadwal || []).map(j => {
+              const c = row.cells[j.kode] || { code: '-', display: '·' };
+              const badgeCls = c.code === 'H' ? 'badge-blue' : (c.code === 'T' || c.code === 'IP' || c.code === 'PS') ? 'badge-amber' : (c.code === 'TJ' || c.code === 'S') ? 'badge-crimson' : 'badge-gray';
+              return `<td><button class="btn btn-sm" style="padding:3px 8px;" onclick="openUstadzAbsenModal('${row.idSantri}','${esc(row.namaSantri)}','${j.kode}')"><span class="badge ${badgeCls}">${esc(c.display)}</span></button></td>`;
+            }).join('')}
+          </tr>
+        `).join('');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+
+    try {
+      const resIzin = await callApi('getStatusAndRiwayatIzin', { idSantriFilter: '' });
+      const r = resIzin.ringkasan || {};
+      document.getElementById('statDiPondok').textContent = r.diPondok || 0;
+      document.getElementById('statIP').textContent = r.ip || 0;
+      document.getElementById('statPS').textContent = r.ps || 0;
+
+      const tbody = document.getElementById('ustadzIzinBody');
+      if (!resIzin.riwayat || !resIzin.riwayat.length) {
+        tbody.innerHTML = '<tr><td colspan="8">Belum ada pengajuan izin.</td></tr>';
+      } else {
+        tbody.innerHTML = resIzin.riwayat.map(item => `
+          <tr>
+            <td class="mono">${esc(item.idIzin)}</td>
+            <td><strong>${esc(item.namaSantri)}</strong></td>
+            <td>${esc(item.kamar || '-')}</td>
+            <td><span class="badge badge-cyan">${esc(item.jenisIzin)}</span></td>
+            <td class="mono">${esc(item.tglMulai)} s/d ${esc(item.rencanaKembali || '-')}</td>
+            <td>${esc(item.alasan)}</td>
+            <td><span class="badge ${item.status === 'MENUNGGU_ACC' ? 'badge-amber' : item.status === 'AKTIF' ? 'badge-cyan' : 'badge-blue'}">${esc(item.status)}</span></td>
+            <td>
+              ${item.status === 'MENUNGGU_ACC' ? `
+                <button class="btn btn-primary btn-sm" onclick="decideIzin('${item.idIzin}','ACC')">ACC</button>
+                <button class="btn btn-crimson btn-sm" onclick="decideIzin('${item.idIzin}','TOLAK')">Tolak</button>
+              ` : '-'}
+            </td>
+          </tr>
+        `).join('');
+      }
+    } catch (err) {}
+  }
+
+  function openUstadzAbsenModal(idSantri, namaSantri, kodeSesi) {
+    const tgl = document.getElementById('ustadzTanggal').value;
+    APP.ustadzSelectedCell = { idSantri, kodeSesi, tanggal: tgl };
+    document.getElementById('ustadzAbsenInfo').innerHTML = `Ubah status kehadiran <strong>${esc(namaSantri)}</strong> pada sesi <strong>${esc(kodeSesi)}</strong> tanggal <strong>${esc(tgl)}</strong>:`;
+    document.getElementById('ustadzAbsenModal').classList.remove('hidden');
+  }
+
+  async function submitUstadzAbsence(statusKode) {
+    if (!APP.ustadzSelectedCell) return;
+    try {
+      const res = await callApi('confirmUstadzAbsence', { ...APP.ustadzSelectedCell, statusKode, operator: 'Ustadz' });
+      closeModals();
+      if (res && res.ok) {
+        showToast(res.message, 'ok');
+        loadUstadzData();
+      } else {
+        showToast(res?.message || 'Gagal memperbarui status.', 'err');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  async function decideIzin(idIzin, keputusan) {
+    try {
+      const res = await callApi('decidePerizinanUstadz', { idIzin, keputusan, namaUstadz: 'Ustadz' });
+      if (res && res.ok) {
+        showToast(res.message, 'ok');
+        loadUstadzData();
+      } else {
+        showToast(res?.message || 'Gagal memproses ACC.', 'err');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  // =========================================================================
+  // KASIR KANTIN (PIN 4 DIGIT + BATAS HARIAN)
+  // =========================================================================
+  async function cariSantriKasir() {
+    const q = document.getElementById('kasirScanInput').value.trim();
+    if (!q) return;
+    try {
+      const res = await callApi('lookupSantriKasir', { queryUidOrId: q });
+      if (!res || !res.ok) {
+        showToast(res?.message || 'Santri tidak ditemukan.', 'err');
+        document.getElementById('kasirSantriCard').classList.add('hidden');
+        APP.kasirSelectedSantri = null;
+        return;
+      }
+      APP.kasirSelectedSantri = res.santri;
+      document.getElementById('kasirSantriCard').classList.remove('hidden');
+      document.getElementById('kasirNamaSantri').textContent = res.santri.namaSantri;
+      document.getElementById('kasirKamarSantri').textContent = `${res.santri.idSantri} • Kamar ${res.santri.kamar || '-'}`;
+      document.getElementById('kasirSaldoSantri').textContent = formatRp(res.santri.saldoSaatIni);
+      document.getElementById('kasirLimitSantri').textContent = res.santri.batasHarian > 0
+        ? `${formatRp(res.santri.sisaLimitHariIni)} (dari ${formatRp(res.santri.batasHarian)})`
+        : 'Tanpa Batas';
+      document.getElementById('kasirNominal').focus();
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  async function submitBayarKasir() {
+    if (!APP.kasirSelectedSantri) {
+      showToast('Cari / scan kartu santri terlebih dahulu.', 'err');
+      return;
+    }
+    const nominal = Number(document.getElementById('kasirNominal').value || 0);
+    const keterangan = document.getElementById('kasirKeterangan').value.trim();
+    const pin4 = document.getElementById('kasirPin').value.trim();
+
+    const btn = document.getElementById('btnBayarKasir');
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+
+    try {
+      const res = await callApi('prosesBayarKantin', {
+        idSantri: APP.kasirSelectedSantri.idSantri,
+        nominal,
+        keterangan,
+        pin4,
+        operator: 'Kasir Kantin'
+      });
+      if (!res || !res.ok) {
+        showToast(res?.message || 'Transaksi ditolak.', 'err');
+        return;
+      }
+      showToast('Pembayaran kantin berhasil!', 'ok');
+      document.getElementById('kasirStrukBox').innerHTML = `
+        <div style="color:var(--primary-dark); font-weight:800; font-size:1rem; margin-bottom:8px;">✅ TRANSAKSI BERHASIL</div>
+        <div><strong>No. Struk:</strong> <span class="mono">${esc(res.idTrx)}</span></div>
+        <div><strong>Waktu:</strong> <span class="mono">${esc(res.waktu)}</span></div>
+        <div><strong>Santri:</strong> ${esc(res.namaSantri)} (${esc(res.kamar || '-')})</div>
+        <div><strong>Item:</strong> ${esc(res.keterangan)}</div>
+        <div><strong>Total Bayar:</strong> <span class="mono" style="font-weight:800;">${formatRp(res.nominal)}</span></div>
+        <div><strong>Sisa Saldo:</strong> <span class="mono" style="font-weight:800; color:var(--primary);">${formatRp(res.saldoSesudah)}</span></div>
+      `;
+      document.getElementById('kasirNominal').value = '';
+      document.getElementById('kasirKeterangan').value = '';
+      document.getElementById('kasirPin').value = '';
+      document.getElementById('kasirScanInput').value = '';
+      APP.kasirSelectedSantri = null;
+      document.getElementById('kasirSantriCard').classList.add('hidden');
+      document.getElementById('kasirScanInput').focus();
+    } catch (err) {
+      showToast('Error: ' + (err.message || err), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Proses Pembayaran Kantin';
+    }
+  }
+
+  // =========================================================================
+  // PORTAL BENDAHARA
+  // =========================================================================
+  async function loadBendaharaData() {
+    const bln = document.getElementById('bendaharaBulanSelect').value;
+    try {
+      const res = await callApi('getBendaharaDashboard', { bulanFilter: bln });
+      const k = res.kontrol || {};
+      document.getElementById('benKasSeharusnya').textContent = formatRp(k.kasSeharusnyaDiBendahara);
+      document.getElementById('benTotalSaldoSantri').textContent = formatRp(k.totalSaldoSantriAktif);
+      document.getElementById('benTotalPencairan').textContent = formatRp(k.totalPenarikanKasAll);
+      document.getElementById('benSelisih').textContent = formatRp(k.selisihRekonsiliasi);
+
+      const list = res.daftarSantriKeuangan || [];
+      const sel = document.getElementById('benTopUpSantri');
+      sel.innerHTML = list.map(s => `<option value="${s.idSantri}">${esc(s.namaSantri)} — Saldo: ${formatRp(s.saldoSaatIni)}</option>`).join('');
+
+      const sBody = document.getElementById('benSaldoTableBody');
+      sBody.innerHTML = list.map(s => `
+        <tr>
+          <td class="mono">${esc(s.idSantri)}</td>
+          <td><strong>${esc(s.namaSantri)}</strong></td>
+          <td>${esc(s.kamar || '-')}</td>
+          <td class="mono" style="font-weight:800; color:var(--primary);">${formatRp(s.saldoSaatIni)}</td>
+          <td class="mono">${formatRp(s.terpakaiHariIni)}</td>
+          <td class="mono">${s.batasHarian > 0 ? formatRp(s.batasHarian) : 'Tanpa Batas'}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="promptSetBatasBendahara('${s.idSantri}','${esc(s.namaSantri)}',${s.batasHarian || 0})">Ubah Limit</button></td>
+        </tr>
+      `).join('');
+
+      const rBody = document.getElementById('benRekapBulanBody');
+      rBody.innerHTML = (res.rekapBulananWali || []).map(r => `
+        <tr>
+          <td><strong>${esc(r.namaSantri)}</strong></td>
+          <td>${esc(r.namaWali || '-')}</td>
+          <td class="mono">${formatRp(r.saldoAwalBulan)}</td>
+          <td class="mono" style="color:var(--primary);">+${formatRp(r.totalTopUpBulan)}</td>
+          <td class="mono" style="color:var(--crimson);">-${formatRp(r.totalBelanjaBulan)}</td>
+          <td class="mono" style="font-weight:800;">${formatRp(r.saldoAkhirBulan)}</td>
+          <td>${r.waLink ? `<a class="btn btn-primary btn-sm" target="_blank" href="${r.waLink}">Kirim WA</a>` : '-'}</td>
+        </tr>
+      `).join('');
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  async function submitBendaharaTrx(tipe) {
+    const payload = { tipe, operator: 'Bendahara' };
+    if (tipe === 'TOPUP') {
+      payload.idSantri = document.getElementById('benTopUpSantri').value;
+      payload.nominal = Number(document.getElementById('benTopUpNominal').value || 0);
+      payload.keterangan = document.getElementById('benTopUpKet').value.trim();
+    } else {
+      payload.nominal = Number(document.getElementById('benCairNominal').value || 0);
+      payload.keterangan = document.getElementById('benCairKet').value.trim();
+    }
+
+    try {
+      const res = await callApi('prosesKeuanganBendahara', payload);
+      if (res && res.ok) {
+        showToast(res.message, 'ok');
+        document.getElementById('benTopUpNominal').value = '';
+        document.getElementById('benCairNominal').value = '';
+        loadBendaharaData();
+      } else {
+        showToast(res?.message || 'Gagal menyimpan transaksi.', 'err');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  async function promptSetBatasBendahara(idSantri, namaSantri, curBatas) {
+    const val = prompt(`Masukkan batas belanja harian (Rp) untuk ${namaSantri} (isi 0 untuk tanpa batas):`, curBatas);
+    if (val === null) return;
+    try {
+      const res = await callApi('updateBatasHarianSantri', { idSantri, batasHarian: Number(val || 0) });
+      if (res && res.ok) {
+        showToast(res.message, 'ok');
+        loadBendaharaData();
+      } else {
+        showToast(res?.message || 'Gagal mengatur limit.', 'err');
+      }
+    } catch (err) {
+      showToast(err.message || String(err), 'err');
+    }
+  }
+
+  // =========================================================================
+  // UTILITAS UMUM
+  // =========================================================================
+  function formatRp(num) {
+    return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function setSyncState(type, text) {
+    const dot = document.getElementById('syncDot');
+    const txt = document.getElementById('syncText');
+    dot.className = 'dot' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
+    txt.textContent = text;
+  }
+
+  let toastTimer = null;
+  function showToast(msg, type) {
+    const box = document.getElementById('toastBox');
+    box.textContent = msg;
+    box.className = 'toast ' + (type || '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+  }
+</script>
+</body>
+</html>
